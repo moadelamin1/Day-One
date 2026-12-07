@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Turning Point</title>
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1020;          /* deep navy */
+    --bg-soft: #121a30;
+    --card: #141d36;
+    --line: #25314f;
+    --text: #e9ecf4;
+    --muted: #8d98b5;
+    --gold: #d9b873;        /* calm gold */
+    --sky: #7fc8e8;         /* sky blue */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(127,200,232,.10), transparent 70%),
+      var(--bg);
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(48px, 10vh, 112px) 20px 32px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2.3rem, 8vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--gold);
+  }
+  .tagline {
+    margin: 20px auto 0;
+    max-width: 36ch;
+    font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+    font-weight: 300;
+    color: var(--muted);
+  }
+  .start {
+    margin: 44px auto 0;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 28px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg-soft);
+  }
+  .start small { color: var(--muted); font-size: .9rem; }
+  .start strong { font-weight: 600; font-size: clamp(1rem, 2.8vw, 1.2rem); color: var(--text); }
+  .grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 8px 16px;
+  }
+  .card:nth-child(-n+4) { grid-column: span 3; }
+  .card:nth-child(n+5)  { grid-column: span 4; }
+  .card .num {
+    display: block;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .card .label { display: block; margin-top: 6px; font-size: .95rem; color: var(--muted); }
+  .card.accent .num { color: var(--sky); }
+  .card.accent { border-color: rgba(127,200,232,.4); }
+  .targets { margin-top: 56px; display: grid; gap: 18px; }
+  .target {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 16px 20px;
+  }
+  .target h2 { font-size: clamp(1.15rem, 3.5vw, 1.5rem); font-weight: 600; color: var(--gold); }
+  .target .when { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+  .target .cells { margin-top: 18px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .target .cell { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 4px 8px; }
+  .target .cell b { display: block; font-size: clamp(1.2rem, 4.4vw, 1.9rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .target .cell span { font-size: .78rem; color: var(--muted); }
+  .target .cell:last-child b { color: var(--sky); }
+  .target .done { margin-top: 14px; color: var(--sky); font-weight: 600; }
+  @media (max-width: 640px) { .target .cells { grid-template-columns: repeat(3, 1fr); } }
+  footer {
+    padding: 28px 20px 36px;
+    text-align: center;
+    color: var(--muted);
+    font-size: .95rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card:nth-child(n) { grid-column: auto; }
+    .card:last-child { grid-column: 1 / -1; }
+  }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<main>
+  <h1 id="title"></h1>
+  <p class="tagline" id="tagline"></p>
+
+  <div class="start">
+    <small>The journey began on</small>
+    <strong id="startText"></strong>
+  </div>
+
+  <section class="grid" id="counter" aria-live="off">
+    <div class="card"><span class="num" id="years">0</span><span class="label">Years</span></div>
+    <div class="card"><span class="num" id="months">0</span><span class="label">Months</span></div>
+    <div class="card"><span class="num" id="weeks">0</span><span class="label">Weeks</span></div>
+    <div class="card"><span class="num" id="days">0</span><span class="label">Days</span></div>
+    <div class="card"><span class="num" id="hours">0</span><span class="label">Hours</span></div>
+    <div class="card"><span class="num" id="minutes">0</span><span class="label">Minutes</span></div>
+    <div class="card accent"><span class="num" id="seconds">0</span><span class="label">Seconds</span></div>
+  </section>
+
+  <section class="targets" id="targets" aria-label="Countdowns"></section>
+</main>
+
+<footer>
+  This page is a permanent reminder of commitment and consistency. Every second is a step forward.
+</footer>
+
+<script>
+  /* ============================================================
+     ⭐ PUT YOUR OWN DATE AND TIME HERE ⭐
+     Format: "YYYY-MM-DD" + the letter T + "HH:MM:SS" (24-hour clock)
+     Example: "2026-12-07T00:00:00" = December 7, 2026 at 12:00 AM (midnight)
+     (Uses the visitor's local time zone.)
+     ============================================================ */
+  const START_DATE = "2026-12-08T00:00:00";
+
+  /* ✏️ Edit these two lines freely */
+  const TITLE   = "The Turning Point";
+  const TAGLINE = "The day I stopped waiting for change and started becoming it.";
+
+  /* ---------------- Code (no need to edit) ---------------- */
+  const start = new Date(START_DATE);
+  const nf = new Intl.NumberFormat("en-US");
+  const $ = id => document.getElementById(id);
+
+  document.title = TITLE;
+  $("title").textContent = TITLE;
+  $("tagline").textContent = TAGLINE;
+
+  $("startText").textContent = new Intl.DateTimeFormat("en-US", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric",
+    hour: "numeric", minute: "2-digit", hour12: true
+  }).format(start);
+
+  // Adds n months while keeping the day of month when possible (e.g. Jan 31 + 1 month)
+  function addMonths(date, n) {
+    const d = new Date(date);
+    const day = d.getDate();
+    d.setDate(1);
+    d.setMonth(d.getMonth() + n);
+    const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(day, last));
+    return d;
+  }
+
+  function update() {
+    const now = new Date();
+    let years = 0, months = 0, rest = 0;
+
+    if (now > start) {
+      // Calendar-accurate: full years, then full months
+      let total = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+      if (addMonths(start, total) > now) total--;
+      total = Math.max(total, 0);
+      years = Math.floor(total / 12);
+      months = total % 12;
+      rest = now - addMonths(start, total);
+    }
+
+    const sec = Math.floor(rest / 1000);
+    const totalDays = Math.floor(sec / 86400);
+
+    const values = {
+      years, months,
+      weeks:   Math.floor(totalDays / 7),
+      days:    totalDays % 7,
+      hours:   Math.floor((sec % 86400) / 3600),
+      minutes: Math.floor((sec % 3600) / 60),
+      seconds: sec % 60
+    };
+    for (const k in values) $(k).textContent = nf.format(values[k]);
+  }
+
+  /* ============================================================
+     ⏳ COUNTDOWNS (shown below the main counter)
+     Add, remove or rename goals here. Same date format as above.
+     ============================================================ */
+  const TARGETS = [
+    { label: "Graduation Day",   date: "2028-06-01T00:00:00" },
+    { label: "January 1, 2030",  date: "2030-01-01T00:00:00" }
+  ];
+
+  const targetsEl = $("targets");
+  const dateFmt = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "long", year: "numeric" });
+  const units = ["Years", "Months", "Days", "Hours", "Minutes", "Seconds"];
+
+  TARGETS.forEach((t, i) => {
+    t.dt = new Date(t.date);
+    const box = document.createElement("div");
+    box.className = "target";
+    box.innerHTML =
+      '<h2></h2><p class="when"></p><div class="cells">' +
+      units.map((u, j) => '<div class="cell"><b id="t' + i + '_' + j + '">0</b><span>' + u + '</span></div>').join("") +
+      '</div><p class="done" id="t' + i + '_done" hidden>The day has arrived.</p>';
+    box.querySelector("h2").textContent = t.label;
+    box.querySelector(".when").textContent = dateFmt.format(t.dt);
+    targetsEl.appendChild(box);
+  });
+
+  function updateTargets() {
+    const now = new Date();
+    TARGETS.forEach((t, i) => {
+      let y = 0, mo = 0, rest = 0;
+      if (t.dt > now) {
+        let total = (t.dt.getFullYear() - now.getFullYear()) * 12 + (t.dt.getMonth() - now.getMonth());
+        while (total > 0 && addMonths(now, total) > t.dt) total--;
+        total = Math.max(total, 0);
+        y = Math.floor(total / 12);
+        mo = total % 12;
+        rest = t.dt - addMonths(now, total);
+      }
+      const sec = Math.floor(rest / 1000);
+      const vals = [y, mo, Math.floor(sec / 86400), Math.floor((sec % 86400) / 3600), Math.floor((sec % 3600) / 60), sec % 60];
+      vals.forEach((v, j) => { $("t" + i + "_" + j).textContent = nf.format(v); });
+      $("t" + i + "_done").hidden = t.dt > now;
+    });
+  }
+
+  function tick() { update(); updateTargets(); }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
